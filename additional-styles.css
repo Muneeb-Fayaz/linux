@@ -1,0 +1,197 @@
+.loading {
+    color: var(--neon-green);
+    margin: 5px 0;
+    animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+    0% { opacity: 0.5; }
+    50% { opacity: 1; }
+    100% { opacity: 0.5; }
+}
+
+/* Sidebar enhancements */
+.sidebar {
+    background-color: rgba(17, 17, 17, 0.95);
+    backdrop-filter: blur(10px);
+    box-shadow: 2px 0 20px rgba(0, 255, 0, 0.1);
+}
+
+.tool-nav li {
+    position: relative;
+    cursor: pointer;
+    padding: 12px 20px;
+    margin: 5px 0;
+    transition: all 0.3s ease;
+}
+
+.tool-nav li:hover {
+    background: rgba(0, 255, 0, 0.1);
+    transform: translateX(5px);
+}
+
+.tool-nav li.active {
+    background: rgba(0, 255, 0, 0.15);
+    border-left: 3px solid var(--neon-green);
+}
+
+.tool-nav li i {
+    margin-right: 10px;
+    width: 20px;
+    text-align: center;
+    color: var(--neon-green);
+}
+
+/* Tool card enhancements */
+.tool-card {
+    position: relative;
+    overflow: hidden;
+    backdrop-filter: blur(5px);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.tool-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(0, 255, 0, 0.2),
+        transparent
+    );
+    transition: left 0.5s;
+}
+
+.tool-card:hover::before {
+    left: 100%;
+}
+
+.tool-demo {
+    position: relative;
+    overflow: hidden;
+    border-radius: 4px;
+}
+
+.tool-demo::before {
+    content: '>';
+    position: absolute;
+    left: 5px;
+    color: var(--neon-green);
+    opacity: 0.7;
+}
+
+/* Command center enhancements */
+.command-center {
+    position: relative;
+    overflow: hidden;
+}
+
+.command-tabs {
+    position: relative;
+    z-index: 1;
+}
+
+.tab-btn {
+    position: relative;
+    overflow: hidden;
+}
+
+.tab-btn::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 0;
+    height: 2px;
+    background: var(--neon-green);
+    transition: all 0.3s ease;
+    transform: translateX(-50%);
+}
+
+.tab-btn:hover::after,
+.tab-btn.active::after {
+    width: 100%;
+}
+
+/* Responsive enhancements */
+@media (max-width: 768px) {
+    .command-center {
+        margin-top: 10px;
+    }
+
+    .command-tabs {
+        flex-wrap: wrap;
+    }
+
+    .tab-btn {
+        flex: 1;
+        min-width: 100px;
+    }
+
+    .tool-card {
+        margin: 10px 0;
+    }
+}
+
+/* Terminal output styling */
+.terminal-output div {
+    opacity: 0;
+    animation: fadeIn 0.3s ease forwards;
+}
+
+/* Tracking output styling */
+.terminal-output div:contains("[!]") {
+    color: #ff0;
+    text-shadow: 0 0 5px rgba(255, 255, 0, 0.5);
+    margin: 10px 0;
+}
+
+.terminal-output div:contains("═══") {
+    color: var(--neon-blue);
+    margin: 5px 0;
+}
+
+.terminal-output div:contains("[*]") {
+    color: var(--neon-green);
+    text-shadow: 0 0 5px rgba(0, 255, 0, 0.5);
+}
+
+@keyframes fadeIn {
+    from { 
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to { 
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Focus states */
+.tool-card:focus,
+.tab-btn:focus,
+#cmd-input:focus {
+    outline: none;
+    box-shadow: 0 0 0 2px var(--neon-green);
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+/* High contrast mode */
+@media (prefers-contrast: high) {
+    :root {
+        --neon-green: #00ff00;
+        --text-color: #ffffff;
+        --terminal-bg: #000000;
+    }
+}

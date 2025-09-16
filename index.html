@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Linux Hacker Interface</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="additional-styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;600&display=swap" rel="stylesheet">
+    <!-- Sound effects -->
+    <audio id="keySound" preload="auto">
+        <source src="https://www.soundjay.com/mechanical/sounds/keyboard-1.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="errorSound" preload="auto">
+        <source src="https://www.soundjay.com/mechanical/sounds/beep-warning-5.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="successSound" preload="auto">
+        <source src="https://www.soundjay.com/mechanical/sounds/beep-ping-1.mp3" type="audio/mpeg">
+    </audio>
+</head>
+<body>
+    <button class="mobile-nav-toggle">
+        <i class="fas fa-bars"></i>
+    </button>
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <i class="fas fa-terminal"></i>
+            <span>Tool Categories</span>
+            <button class="sidebar-close">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <nav class="tool-nav">
+            <ul>
+                <li data-category="all" class="active"><i class="fas fa-th-large"></i> All Tools</li>
+                <li data-category="system"><i class="fas fa-microchip"></i> System Tools</li>
+                <li data-category="network"><i class="fas fa-network-wired"></i> Network Tools</li>
+                <li data-category="security"><i class="fas fa-shield-alt"></i> Security Tools</li>
+                <li data-category="forensics"><i class="fas fa-search"></i> Forensics</li>
+                <li data-category="monitoring"><i class="fas fa-chart-line"></i> Monitoring</li>
+                <li data-category="web"><i class="fas fa-globe"></i> Web Tools</li>
+            </ul>
+        </nav>
+    </div>
+    <div class="main-content">
+        <header class="glitch-header">
+            <h1 class="glitch" data-text="LINUX COMMAND CENTER">LINUX COMMAND CENTER</h1>
+            <div class="header-line"></div>
+        </header>
+
+        <div class="terminal-window">
+            <div class="terminal-header">
+                <div class="terminal-buttons">
+                    <span class="close"></span>
+                    <span class="minimize"></span>
+                    <span class="maximize"></span>
+                </div>
+                <div class="terminal-title">root@kali:~#</div>
+            </div>
+            <div class="terminal-content">
+                <div class="command-section active" id="welcome">
+                    <div class="typing-text">Welcome to Linux Command Center...</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="tools-grid" id="tools-container">
+            <!-- System Tools -->
+            <div class="tool-card" data-tool="htop" data-category="system">
+                <h3>HTOP</h3>
+                <p>Interactive Process Viewer</p>
+                <div class="tool-demo">htop</div>
+            </div>
+            <div class="tool-card" data-tool="dd" data-category="system">
+                <h3>DD</h3>
+                <p>Convert and Copy Files</p>
+                <div class="tool-demo">dd if=/dev/sda of=/dev/sdb bs=4M</div>
+            </div>
+            <div class="tool-card" data-tool="rsync" data-category="system">
+                <h3>Rsync</h3>
+                <p>Fast File Synchronization</p>
+                <div class="tool-demo">rsync -avz source/ destination/</div>
+            </div>
+
+            <!-- Network Tools -->
+            <div class="tool-card" data-tool="nmap" data-category="network">
+                <h3>NMAP</h3>
+                <p>Network Mapper - Security Scanner</p>
+                <div class="tool-demo">nmap -sV -p- 192.168.1.1</div>
+            </div>
+            <div class="tool-card" data-tool="tcpdump" data-category="network">
+                <h3>TCPDump</h3>
+                <p>Network Packet Analyzer</p>
+                <div class="tool-demo">tcpdump -i eth0 -n</div>
+            </div>
+            <div class="tool-card" data-tool="netstat" data-category="network">
+                <h3>Netstat</h3>
+                <p>Network Statistics</p>
+                <div class="tool-demo">netstat -tuln</div>
+            </div>
+
+            <!-- Security Tools -->
+            <div class="tool-card" data-tool="metasploit" data-category="security">
+                <h3>Metasploit</h3>
+                <p>Penetration Testing Framework</p>
+                <div class="tool-demo">msfconsole</div>
+            </div>
+            <div class="tool-card" data-tool="john" data-category="security">
+                <h3>John the Ripper</h3>
+                <p>Password Cracker</p>
+                <div class="tool-demo">john --wordlist=wordlist.txt hash.txt</div>
+            </div>
+            <div class="tool-card" data-tool="hashcat" data-category="security">
+                <h3>Hashcat</h3>
+                <p>Advanced Password Recovery</p>
+                <div class="tool-demo">hashcat -m 0 -a 0 hash.txt wordlist.txt</div>
+            </div>
+
+            <!-- Forensics Tools -->
+            <div class="tool-card" data-tool="autopsy" data-category="forensics">
+                <h3>Autopsy</h3>
+                <p>Digital Forensics Platform</p>
+                <div class="tool-demo">autopsy</div>
+            </div>
+            <div class="tool-card" data-tool="foremost" data-category="forensics">
+                <h3>Foremost</h3>
+                <p>File Recovery Tool</p>
+                <div class="tool-demo">foremost -t pdf,jpg,doc -i disk.img</div>
+            </div>
+            <div class="tool-card" data-tool="volatility" data-category="forensics">
+                <h3>Volatility</h3>
+                <p>Memory Forensics</p>
+                <div class="tool-demo">volatility -f mem.dump imageinfo</div>
+            </div>
+
+            <!-- Monitoring Tools -->
+            <div class="tool-card" data-tool="nagios" data-category="monitoring">
+                <h3>Nagios</h3>
+                <p>System Monitoring</p>
+                <div class="tool-demo">systemctl status nagios</div>
+            </div>
+            <div class="tool-card" data-tool="wireshark" data-category="monitoring">
+                <h3>Wireshark</h3>
+                <p>Network Protocol Analyzer</p>
+                <div class="tool-demo">wireshark -i eth0</div>
+            </div>
+            <div class="tool-card" data-tool="iftop" data-category="monitoring">
+                <h3>IFTop</h3>
+                <p>Bandwidth Monitoring</p>
+                <div class="tool-demo">iftop -i eth0</div>
+            </div>
+
+            <!-- Web Tools -->
+            <div class="tool-card" data-tool="nikto" data-category="web">
+                <h3>Nikto</h3>
+                <p>Web Server Scanner</p>
+                <div class="tool-demo">nikto -h http://target.com</div>
+            </div>
+            <div class="tool-card" data-tool="sqlmap" data-category="web">
+                <h3>SQLMap</h3>
+                <p>SQL Injection Tool</p>
+                <div class="tool-demo">sqlmap -u "http://target.com/page.php?id=1" --dbs</div>
+            </div>
+            <div class="tool-card" data-tool="dirb" data-category="web">
+                <h3>DIRB</h3>
+                <p>Web Content Scanner</p>
+                <div class="tool-demo">dirb http://target.com</div>
+            </div>
+        </div>
+
+        <div class="command-center">
+            <div class="command-tabs">
+                <button class="tab-btn active" data-tab="terminal">Terminal</button>
+                <button class="tab-btn" data-tab="output">Output</button>
+                <button class="tab-btn" data-tab="help">Help</button>
+            </div>
+            <div class="command-content">
+                <div class="interactive-terminal tab-content active" data-tab="terminal">
+                    <div class="terminal-header">
+                        <span class="terminal-title">root@kali:~#</span>
+                    </div>
+                    <div class="terminal-body">
+                        <div class="terminal-output"></div>
+                        <div class="terminal-input">
+                            <span class="prompt">$</span>
+                            <input type="text" id="cmd-input" placeholder="Type a command...">
+                        </div>
+                    </div>
+                </div>
+                <div class="tool-output tab-content" data-tab="output">
+                    <div class="output-content">
+                        <pre id="tool-output">Select a tool to see its output...</pre>
+                    </div>
+                </div>
+                <div class="help-section tab-content" data-tab="help">
+                    <div class="help-content">
+                        <h3>Available Commands:</h3>
+                        <ul id="command-list"></ul>
+                        <h3>Tool Categories:</h3>
+                        <ul id="category-list"></ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
